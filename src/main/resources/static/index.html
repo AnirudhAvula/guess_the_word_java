@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Guess The Word</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================================= -->
+    <!-- LOGIN SCREEN -->
+    <!-- ================================= -->
+
+    <section id="loginScreen" class="screen">
+
+        <div class="card">
+
+            <h1>Guess The Word</h1>
+
+            <p class="subtitle">
+                Test your vocabulary
+            </p>
+
+            <h2>Login</h2>
+
+            <form id="loginForm">
+
+                <input
+                        type="text"
+                        id="loginUsername"
+                        placeholder="Username"
+                        required
+                >
+
+                <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Password"
+                        required
+                >
+
+                <button type="submit"
+                        class="primary-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="loginMessage"
+               class="message">
+            </p>
+
+            <p class="switch-text">
+
+                Don't have an account?
+
+                <button
+                        type="button"
+                        class="link-btn"
+                        onclick="showRegister()">
+                    Register
+                </button>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- REGISTER SCREEN -->
+    <!-- ================================= -->
+
+    <section id="registerScreen"
+             class="screen hidden">
+
+        <div class="card">
+
+            <h1>Create Account</h1>
+
+            <p class="subtitle">
+                Join the game
+            </p>
+
+            <h2>Register</h2>
+
+            <form id="registerForm">
+
+                <input
+                        type="text"
+                        id="registerUsername"
+                        placeholder="Username"
+                        required
+                >
+
+                <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Password"
+                        required
+                >
+
+                <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm Password"
+                        required
+                >
+
+                <button type="submit"
+                        class="primary-btn">
+                    Register
+                </button>
+
+            </form>
+
+            <p id="registerMessage"
+               class="message">
+            </p>
+
+            <p class="switch-text">
+
+                Already have an account?
+
+                <button
+                        type="button"
+                        class="link-btn"
+                        onclick="showLogin()">
+                    Login
+                </button>
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- PLAYER HOME -->
+    <!-- ================================= -->
+
+    <section id="homeScreen"
+             class="screen hidden">
+
+        <div class="card home-card">
+
+            <h1>Guess The Word</h1>
+
+            <p class="welcome">
+                Welcome,
+                <strong id="homeUsername"></strong>
+            </p>
+
+            <div class="info-box">
+
+                <p>
+                    Daily Games
+                </p>
+
+                <strong>
+                    Maximum 3 games per day
+                </strong>
+
+            </div>
+
+            <button
+                    class="primary-btn start-btn"
+                    onclick="startGame()">
+
+                Start Game
+
+            </button>
+
+            <button
+                    class="secondary-btn"
+                    onclick="logout()">
+
+                Logout
+
+            </button>
+
+            <p id="homeMessage"
+               class="message">
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- GAME SCREEN -->
+    <!-- ================================= -->
+
+    <section id="gameScreen"
+             class="screen hidden">
+
+        <div class="card game-card">
+
+            <div class="game-header">
+
+                <div>
+
+                    <h1>Guess The Word</h1>
+
+                    <p>
+                        Player:
+                        <strong id="gameUsername"></strong>
+                    </p>
+
+                </div>
+
+                <div class="attempt-counter">
+
+                    <span id="attempts">
+                        0
+                    </span>
+
+                    / 5
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME BOARD -->
+
+            <div id="board"
+                 class="board">
+
+            </div>
+
+
+            <!-- GUESS INPUT -->
+
+            <form id="guessForm">
+
+                <input
+                        type="text"
+                        id="guessInput"
+                        maxlength="5"
+                        placeholder="Enter 5-letter word"
+                        autocomplete="off"
+                        disabled
+                >
+
+                <button
+                        type="submit"
+                        id="guessButton"
+                        class="primary-btn"
+                        disabled>
+
+                    Guess
+
+                </button>
+
+            </form>
+
+
+            <p id="gameMessage"
+               class="message">
+            </p>
+
+
+            <button
+                    class="secondary-btn"
+                    onclick="goHome()">
+
+                Back to Home
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- ADMIN DASHBOARD -->
+    <!-- ================================= -->
+
+    <section id="adminScreen"
+             class="screen hidden">
+
+        <div class="card admin-card">
+
+            <div class="admin-header">
+
+                <div>
+                    <h1>Admin Dashboard</h1>
+
+                    <p>
+                        Welcome,
+                        <strong id="adminUsername"></strong>
+                    </p>
+                </div>
+
+                <button
+                        class="secondary-btn admin-logout"
+                        onclick="logout()">
+                    Logout
+                </button>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- DAILY REPORT -->
+            <!-- ========================= -->
+
+            <div class="report-section">
+
+                <h2>Daily Report</h2>
+
+                <p class="report-description">
+                    View game statistics for a particular day.
+                </p>
+
+                <div class="report-controls">
+
+                    <input
+                            type="date"
+                            id="reportDate">
+
+                    <button
+                            class="primary-btn"
+                            onclick="getDailyReport()">
+                        View Report
+                    </button>
+
+                </div>
+
+                <div
+                        id="dailyReport"
+                        class="report-result hidden">
+                </div>
+
+            </div>
+
+
+            <!-- ========================= -->
+            <!-- USER REPORT -->
+            <!-- ========================= -->
+
+            <div class="report-section">
+
+                <h2>User Report</h2>
+
+                <p class="report-description">
+                    View game statistics for a particular user.
+                </p>
+
+                <div class="report-controls">
+
+                    <input
+                            type="text"
+                            id="reportUsername"
+                            placeholder="Enter username">
+
+                    <button
+                            class="primary-btn"
+                            onclick="getUserReport()">
+                        View Report
+                    </button>
+
+                </div>
+
+                <div
+                        id="userReport"
+                        class="report-result hidden">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- RESULT MODAL -->
+    <!-- ================================= -->
+
+    <div id="resultModal"
+         class="modal hidden">
+
+        <div class="modal-content">
+
+            <h2 id="resultTitle">
+            </h2>
+
+            <p id="resultMessage">
+            </p>
+
+            <button
+                    class="primary-btn"
+                    onclick="closeResult()">
+
+                OK
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
